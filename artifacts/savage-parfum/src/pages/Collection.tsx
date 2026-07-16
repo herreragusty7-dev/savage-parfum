@@ -9,37 +9,49 @@ export default function Collection() {
   const collectionTitles: Record<string, string> = {
     'masculinos': 'Colección Masculina',
     'femeninos': 'Colección Femenina',
-    'unisex': 'Fragancias Unisex',
     'arabe': 'Perfumería Árabe',
-    'nicho': 'Colección Nicho',
     'mas-vendidos': 'Los Más Elegidos',
-    'novedades': 'Últimos Ingresos'
   };
 
   const collectionDescriptions: Record<string, string> = {
     'masculinos': 'Aromas que definen carácter, fuerza y sofisticación.',
     'femeninos': 'Esencias diseñadas para deslumbrar, envolver y cautivar.',
-    'unisex': 'Composiciones que trascienden el género, creadas para la piel.',
     'arabe': 'La opulencia de Oriente, notas cálidas, especiadas y extraordinariamente duraderas.',
-    'nicho': 'Alta perfumería. Obras de arte olfativas de producción limitada.',
     'mas-vendidos': 'Las fragancias favoritas de nuestros clientes. Acierto seguro.',
-    'novedades': 'Las últimas creaciones de las casas perfumistas más exclusivas.'
   };
 
   const title = collectionTitles[slug] || 'Colección';
   const description = collectionDescriptions[slug] || 'Descubrí nuestra selección exclusiva.';
 
-  let filteredProducts = products.filter(p => p.collection === slug || p.category === slug);
-  
+  let filteredProducts = products.filter(p =>
+    p.collection === slug ||
+    p.category === slug ||
+    p.collections?.includes(slug)
+  );
+
   if (slug === 'mas-vendidos') {
-    filteredProducts = products.filter(p => p.isBestseller);
-  } else if (slug === 'novedades') {
-    filteredProducts = products.filter(p => p.isNew);
+    filteredProducts = products.filter(p =>
+      p.isBestseller || p.collection === 'mas-vendidos' || p.collections?.includes('mas-vendidos')
+    );
   } else if (slug === 'masculinos') {
-    filteredProducts = products.filter(p => p.category === 'masculino');
+    filteredProducts = products.filter(p =>
+      p.category === 'masculino' || p.collections?.includes('masculinos')
+    );
   } else if (slug === 'femeninos') {
-    filteredProducts = products.filter(p => p.category === 'femenino');
+    filteredProducts = products.filter(p =>
+      p.category === 'femenino' || p.collections?.includes('femeninos')
+    );
+  } else if (slug === 'arabe') {
+    filteredProducts = products.filter(p =>
+      p.category === 'arabe' || p.collections?.includes('arabe')
+    );
   }
+
+  // Sort: in-stock first, then out-of-stock
+  filteredProducts = [
+    ...filteredProducts.filter(p => p.inStock),
+    ...filteredProducts.filter(p => !p.inStock),
+  ];
 
   return (
     <div className="pt-32 pb-24 min-h-screen bg-background">
@@ -67,8 +79,14 @@ export default function Collection() {
           </div>
         ) : (
           <>
-            <div className="mb-8 text-sm text-muted-foreground">
-              {filteredProducts.length} producto{filteredProducts.length !== 1 && 's'}
+            <div className="mb-8 flex items-center gap-6 text-sm text-muted-foreground">
+              <span>{filteredProducts.length} producto{filteredProducts.length !== 1 && 's'}</span>
+              <span className="flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-accent inline-block" /> En stock
+              </span>
+              <span className="flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-muted-foreground/40 inline-block" /> Vendido
+              </span>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-6 gap-y-12">
               {filteredProducts.map(product => (

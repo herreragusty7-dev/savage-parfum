@@ -165,3 +165,23 @@
   0% { transform: translateX(0%); }
   100% { transform: translateX(-50%); }
 }
+
+.descuentos-marquee {
+  overflow: hidden;
+  white-space: nowrap;
+  position: relative;
+  display: flex;
+  width: 100%;
+}
+
+.descuentos-content {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  animation: descuentos-scroll 25s linear infinite;
+}
+
+@keyframes descuentos-scroll {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
