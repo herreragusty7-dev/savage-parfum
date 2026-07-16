@@ -1,0 +1,519 @@
+Actúa como un diseñador UX/UI senior, director de arte especializado en marcas de lujo y desarrollador Front-End experto en e-commerce.
+
+Quiero que desarrolles una página web completamente profesional para mi tienda de perfumes llamada "Savage Parfum".
+
+NO quiero una página genérica de e-commerce.
+
+Quiero que la experiencia transmita lujo, elegancia, exclusividad y confianza desde el primer segundo.
+
+Inspírate en la calidad visual y experiencia de las mejores tiendas de perfumes y marcas de lujo del mundo (sin copiar ningún diseño), tomando como referencia el minimalismo editorial, la fotografía premium y la navegación limpia.
+
+El resultado debe sentirse como una marca consolidada.
+
+################################################
+
+OBJETIVO
+
+################################################
+
+El objetivo principal es que cualquier persona que entre a la página piense:
+
+"Esta tienda vende perfumes originales y de calidad."
+
+La página debe transmitir:
+
+• Elegancia
+• Profesionalismo
+• Confianza
+• Minimalismo
+• Exclusividad
+
+Todo debe sentirse premium.
+
+################################################
+
+ESTILO VISUAL
+
+################################################
+
+Diseño completamente minimalista.
+
+Mucho espacio en blanco.
+
+Tipografía elegante.
+
+Fotografías grandes.
+
+Nada recargado.
+
+Muchísima jerarquía visual.
+
+Paleta principal:
+
+Blanco (#FFFFFF)
+
+Negro (#111111)
+
+Gris muy claro (#F5F5F5)
+
+Gris oscuro (#2D2D2D)
+
+Detalles dorados muy sutiles (#C8A96A)
+
+Evitar colores llamativos.
+
+Todo debe parecer una marca de lujo.
+
+################################################
+
+TIPOGRAFÍA
+
+################################################
+
+Utilizar fuentes modernas y elegantes.
+
+Ejemplo:
+
+Inter
+
+General Sans
+
+Satoshi
+
+Helvetica Neue
+
+No utilizar tipografías extravagantes.
+
+################################################
+
+HOME
+
+################################################
+
+Hero fullscreen.
+
+Imagen de fondo premium relacionada con perfumes de lujo.
+
+Oscurecida levemente.
+
+Texto principal grande:
+
+SAVAGE PARFUM
+
+Debajo:
+
+"La esencia del lujo en cada fragancia."
+
+Botón principal:
+
+EXPLORAR COLECCIÓN
+
+Botón secundario:
+
+VER NOVEDADES
+
+Agregar una animación suave de aparición.
+
+################################################
+
+SECCIÓN DE MARCAS
+
+################################################
+
+Mostrar logos elegantes de marcas reconocidas.
+
+Por ejemplo:
+
+Armaf
+
+Lattafa
+
+Maison Alhambra
+
+Afnan
+
+Rasasi
+
+Fragrance World
+
+Jean Paul Gaultier
+
+Dior
+
+Versace
+
+Yves Saint Laurent
+
+Carolina Herrera
+
+Paco Rabanne
+
+Creed
+
+Xerjoff
+
+Tom Ford
+
+Los logos deben aparecer en una fila horizontal con animación suave.
+
+################################################
+
+PRODUCTOS DESTACADOS
+
+################################################
+
+Mostrar perfumes destacados.
+
+Cards minimalistas.
+
+Cada producto debe incluir:
+
+Imagen grande.
+
+Nombre.
+
+Marca.
+
+Precio.
+
+Botón Ver Producto.
+
+Hover elegante.
+
+Sombra muy sutil.
+
+Leve zoom.
+
+################################################
+
+COLECCIONES
+
+################################################
+
+Separar por categorías.
+
+• Masculinos
+
+• Femeninos
+
+• Unisex
+
+• Árabes
+
+• Nicho
+
+• Más vendidos
+
+• Novedades
+
+• Inspiraciones
+
+Cada colección con imagen editorial.
+
+################################################
+
+SECCIÓN EDITORIAL
+
+################################################
+
+Crear una sección visual tipo revista.
+
+Grandes fotografías.
+
+Textos cortos.
+
+Ejemplo:
+
+"Cada fragancia cuenta una historia."
+
+Diseño muy limpio.
+
+################################################
+
+POR QUÉ ELEGIR SAVAGE PARFUM
+
+################################################
+
+Mostrar tarjetas con iconos elegantes.
+
+✓ Perfumes 100% originales
+
+✓ Envíos a todo el país
+
+✓ Atención personalizada
+
+✓ Compra segura
+
+✓ Excelente reputación
+
+################################################
+
+RESEÑAS
+
+################################################
+
+Sección moderna.
+
+Mostrar comentarios.
+
+★★★★★
+
+Clientes satisfechos.
+
+Carrusel automático.
+
+################################################
+
+NEWSLETTER
+
+################################################
+
+Título:
+
+Recibí las novedades antes que nadie.
+
+Campo para email.
+
+Botón elegante.
+
+################################################
+
+HEADER
+
+################################################
+
+Minimalista.
+
+Logo centrado.
+
+Links:
+
+Inicio
+
+Perfumes
+
+Marcas
+
+Novedades
+
+Nosotros
+
+Contacto
+
+Ícono de búsqueda.
+
+Ícono de usuario.
+
+Ícono del carrito.
+
+Header transparente sobre el hero.
+
+Al hacer scroll se convierte en blanco.
+
+################################################
+
+PÁGINA DE PRODUCTO
+
+################################################
+
+Galería grande.
+
+Zoom.
+
+Información clara.
+
+Nombre.
+
+Marca.
+
+Familia olfativa.
+
+Notas de salida.
+
+Notas de corazón.
+
+Notas de fondo.
+
+Concentración.
+
+Duración aproximada.
+
+Proyección.
+
+Contenido.
+
+Precio.
+
+Botón Agregar al carrito.
+
+Botón Comprar ahora.
+
+Botón Comprar por WhatsApp.
+
+Productos relacionados.
+
+################################################
+
+CARRITO
+
+################################################
+
+Sidebar deslizable.
+
+Actualizar cantidades.
+
+Eliminar productos.
+
+Subtotal.
+
+Total.
+
+Botón Finalizar Compra.
+
+################################################
+
+FOOTER
+
+################################################
+
+Muy elegante.
+
+Logo.
+
+Instagram.
+
+TikTok.
+
+WhatsApp.
+
+Correo.
+
+Políticas.
+
+Preguntas frecuentes.
+
+Métodos de pago.
+
+Newsletter.
+
+################################################
+
+ANIMACIONES
+
+################################################
+
+Utilizar GSAP y Framer Motion.
+
+Fade In.
+
+Scroll Reveal.
+
+Smooth Scroll.
+
+Hover elegante.
+
+Botones modernos.
+
+Transiciones suaves.
+
+Nada exagerado.
+
+################################################
+
+RESPONSIVE
+
+################################################
+
+Diseñar primero Desktop.
+
+Luego Tablet.
+
+Luego Mobile.
+
+La experiencia en celular debe ser excelente.
+
+Todo perfectamente adaptado.
+
+################################################
+
+TECNOLOGÍA
+
+################################################
+
+Utilizar:
+
+Next.js
+
+React
+
+TypeScript
+
+Tailwind CSS
+
+GSAP
+
+Framer Motion
+
+Lenis
+
+Lucide Icons
+
+Swiper
+
+Shadcn UI
+
+################################################
+
+RENDIMIENTO
+
+################################################
+
+Optimizar para obtener más de 95 puntos en Lighthouse.
+
+Lazy Loading.
+
+Imágenes WebP.
+
+SEO.
+
+Accesibilidad.
+
+Código limpio.
+
+################################################
+
+EXTRAS
+
+################################################
+
+Agregar:
+
+Buscador inteligente.
+
+Filtros por marca.
+
+Filtros por precio.
+
+Filtros por género.
+
+Wishlist.
+
+Productos relacionados.
+
+Productos vistos recientemente.
+
+Carga rápida.
+
+################################################
+
+IMPORTANTE
+
+No copies ninguna página existente.
+
+Utiliza únicamente inspiración en la experiencia de usuario y diseño de las mejores perfumerías premium del mundo.
+
+Diseña una identidad propia para Savage Parfum.
+
+Cada componente debe parecer diseñado por una agencia especializada en marcas de lujo.
+
+La prioridad es que el visitante sienta confianza, elegancia y deseo de comprar desde el primer momento.
