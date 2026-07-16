@@ -6,7 +6,7 @@ import { ProductCard } from '@/components/ProductCard';
 import { formatPrice } from '@/lib/utils';
 import { useCart } from '@/context/CartContext';
 import { useWishlist } from '@/context/WishlistContext';
-import { Heart, MessageCircle, Ruler, Clock, Droplets, Info } from 'lucide-react';
+import { Heart, Ruler, Clock, Droplets, Info } from 'lucide-react';
 import useEmblaCarousel from 'embla-carousel-react';
 
 export default function ProductDetail() {
@@ -41,10 +41,6 @@ export default function ProductDetail() {
   const isWishlisted = isInWishlist(product.id);
   const relatedProducts = products.filter(p => p.brand === product.brand || p.category === product.category).filter(p => p.id !== product.id).slice(0, 4);
 
-  const handleWhatsApp = () => {
-    const message = `Hola! Me interesa el perfume ${product.name} de ${product.brand} en tamaño ${selectedSize}ml. ${window.location.href}`;
-    window.open(`https://wa.me/1234567890?text=${encodeURIComponent(message)}`, '_blank');
-  };
 
   return (
     <div className="pt-24 pb-24 min-h-screen">
@@ -62,15 +58,30 @@ export default function ProductDetail() {
           {/* Gallery Area */}
           <div className="flex gap-4 h-[60vh] md:h-[80vh] sticky top-24">
             <div className="flex-1 relative overflow-hidden bg-secondary">
-              <motion.div 
+              <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 key={product.id}
-                className={`w-full h-full bg-gradient-to-br ${product.gradientClass}`}
-              />
+                className="w-full h-full"
+              >
+                {product.images && product.images.length > 0 ? (
+                  <img
+                    src={product.images[0]}
+                    alt={product.name}
+                    className="w-full h-full object-cover"
+                  />
+                ) : (
+                  <div className={`w-full h-full bg-gradient-to-br ${product.gradientClass}`} />
+                )}
+              </motion.div>
               {product.isNew && (
                 <span className="absolute top-6 left-6 text-xs uppercase tracking-widest bg-foreground text-background px-4 py-2 font-medium">
                   Nuevo
+                </span>
+              )}
+              {!product.inStock && (
+                <span className="absolute top-6 right-6 text-xs uppercase tracking-widest bg-foreground/80 text-background px-4 py-2 font-medium">
+                  Sin Stock
                 </span>
               )}
             </div>
@@ -144,12 +155,6 @@ export default function ProductDetail() {
                   <Heart className={`w-5 h-5 ${isWishlisted ? 'fill-accent text-accent' : ''}`} />
                 </button>
               </div>
-              <button 
-                onClick={handleWhatsApp}
-                className="w-full flex items-center justify-center gap-2 border border-foreground py-4 uppercase tracking-widest text-sm hover:bg-[#25D366] hover:border-[#25D366] hover:text-white transition-colors"
-              >
-                <MessageCircle className="w-5 h-5" /> Consultar por WhatsApp
-              </button>
             </div>
 
             {/* Olfactive Pyramid */}

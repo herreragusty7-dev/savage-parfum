@@ -2,36 +2,16 @@ import { motion } from 'framer-motion';
 import { products } from '@/data/products';
 import { ProductCard } from '@/components/ProductCard';
 import { Link } from 'wouter';
-import { ArrowRight, Shield, Truck, MessageCircle, Lock, Star } from 'lucide-react';
+import { ArrowRight, Shield, Truck, Lock, Star, Instagram } from 'lucide-react';
+import { SiTiktok } from 'react-icons/si';
 import useEmblaCarousel from 'embla-carousel-react';
-import { useState, useEffect, useCallback } from 'react';
+import { useState } from 'react';
 
 const fadeIn = {
   hidden: { opacity: 0, y: 30 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: "easeOut" } }
 };
 
-function SpLogo() {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: -10 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 1.2, ease: "easeOut" }}
-      className="flex flex-col items-center mb-10"
-    >
-      <div className="border border-white/25 px-8 py-5 flex flex-col items-center gap-2">
-        <span className="font-display text-white text-3xl md:text-4xl tracking-[0.35em] leading-none font-light">
-          SP
-        </span>
-        <div className="flex items-center gap-3">
-          <div className="w-6 h-px bg-accent/70" />
-          <span className="text-[8px] uppercase tracking-[0.4em] text-white/40 font-light">Parfumerie</span>
-          <div className="w-6 h-px bg-accent/70" />
-        </div>
-      </div>
-    </motion.div>
-  );
-}
 
 export default function Home() {
   const inStock = products.filter(p => p.inStock);
@@ -39,24 +19,6 @@ export default function Home() {
   const allFeatured = [...inStock, ...outOfStock];
 
   const [emblaRef] = useEmblaCarousel({ loop: false, align: 'start', breakpoints: { '(min-width: 768px)': { active: false } } });
-  const [reviewsRef, reviewsApi] = useEmblaCarousel({ loop: true, align: 'center' });
-
-  // Auto-advance reviews carousel
-  useEffect(() => {
-    if (!reviewsApi) return;
-    const interval = setInterval(() => {
-      reviewsApi.scrollNext();
-    }, 4000);
-    return () => clearInterval(interval);
-  }, [reviewsApi]);
-
-  const reviews = [
-    { name: "Martina R.", location: "Buenos Aires", text: "El Khamrah Qahwa es una locura. Lo recibí en 48hs y la calidad es indiscutible. Voy a comprar otro antes de que se agote." },
-    { name: "Santiago M.", location: "Córdoba", text: "Me asesoraron perfecto por WhatsApp. El Odyssey Homme White dura más de 8 horas en mi piel. La estela es increíble." },
-    { name: "Valentina G.", location: "Rosario", text: "Envío súper rápido, empaque impecable, perfume 100% original. Ya compré tres veces y siempre lo mismo: excelencia." },
-    { name: "Lucas P.", location: "Mendoza", text: "El Club de Nuit Urban Man Elixir es bestial. Más de 12 horas en piel. Gracias Savage Parfum por los precios honestos." },
-    { name: "Camila V.", location: "Neuquén", text: "Me sentí comprando en una boutique de lujo. Todo el proceso fue impecable. El Asad Black es mi favorito ahora." },
-  ];
 
   const collections = [
     { name: "Masculinos", slug: "masculinos", className: "col-span-2 md:col-span-2 row-span-2 bg-gradient-to-br from-zinc-900 to-black" },
@@ -87,8 +49,19 @@ export default function Home() {
         <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxMDAlJyBoZWlnaHQ9JzEwMCUnPjxmaWx0ZXIgaWQ9J24nPmZlVHVyYnVsZW5jZSB0eXBlPSdmcmFjdGFsTm9pc2UnIGJhc2VGcmVxdWVuY3k9JzAuNzUnIG51bU9jdGF2ZXM9JzMnIHN0aXRjaFRpbGVzPSdzdGl0Y2gnLz48L2ZpbHRlcj48cmVjdCB3aWR0aD0nMTAwJScgaGVpZ2h0PScxMDAlJyBmaWx0ZXI9J3VybCgjbiknIG9wYWNpdHk9JzAuMDUnLz48L3N2Zz4=')] mix-blend-overlay z-0" />
 
         <div className="container relative z-10 text-center px-6 flex flex-col items-center">
-          {/* SP Logo Mark */}
-          <SpLogo />
+          {/* Brand Logo */}
+          <motion.div
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1.2, ease: "easeOut" }}
+            className="mb-10 flex justify-center"
+          >
+            <img
+              src="https://res.cloudinary.com/z0klcira/image/upload/v1784243943/imagen_2026-07-16_201900385_m1xruh.png"
+              alt="Savage Parfum"
+              className="h-28 md:h-36 w-auto object-contain drop-shadow-2xl"
+            />
+          </motion.div>
 
           <motion.h1
             initial={{ opacity: 0, y: 40 }}
@@ -286,7 +259,7 @@ export default function Home() {
             {[
               { icon: Shield, title: "100% Originales", desc: "Garantía de autenticidad en cada frasco." },
               { icon: Truck, title: "Envíos a todo el país", desc: "Entrega segura y rápida a tu puerta." },
-              { icon: MessageCircle, title: "Atención Premium", desc: "Asesoramiento personalizado por WhatsApp." },
+              { icon: Instagram, title: "Atención Premium", desc: "Asesoramiento personalizado por Instagram." },
               { icon: Lock, title: "Compra Segura", desc: "Tus datos protegidos siempre." },
               { icon: Star, title: "Excelente Reputación", desc: "Clientes satisfechos en todo el país." }
             ].map((feature, i) => (
@@ -307,31 +280,60 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Reviews */}
-      <section className="py-24 bg-secondary overflow-hidden">
-        <div className="container px-6 mb-12 text-center">
-          <h2 className="font-display text-3xl mb-4">Lo Que Dicen Nuestros Clientes</h2>
-          <div className="w-12 h-px bg-accent mx-auto" />
-        </div>
+      {/* Contacto */}
+      <section className="py-24 bg-secondary">
+        <div className="container px-6">
+          <motion.div
+            initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={fadeIn}
+            className="text-center mb-16"
+          >
+            <h2 className="font-display text-4xl mb-4">Contacto</h2>
+            <div className="w-12 h-px bg-accent mx-auto mb-4" />
+            <p className="text-muted-foreground font-light">Seguinos y escribinos — te respondemos al instante.</p>
+          </motion.div>
 
-        <div className="container px-0 md:px-6">
-          <div className="overflow-hidden" ref={reviewsRef}>
-            <div className="flex gap-6 -ml-6 md:ml-0 px-6 md:px-0">
-              {reviews.map((review, i) => (
-                <div key={i} className="flex-[0_0_85%] md:flex-[0_0_400px] min-w-0">
-                  <div className="bg-background p-8 border border-border h-full flex flex-col">
-                    <div className="flex gap-1 text-accent mb-6">
-                      {[1,2,3,4,5].map(s => <span key={s} className="text-lg leading-none">★</span>)}
-                    </div>
-                    <p className="font-display text-lg mb-8 flex-1 italic leading-relaxed">"{review.text}"</p>
-                    <div>
-                      <p className="font-medium text-sm uppercase tracking-widest">{review.name}</p>
-                      <p className="text-xs text-muted-foreground mt-1">{review.location}</p>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-2xl mx-auto">
+            {/* Instagram */}
+            <motion.a
+              href="https://www.instagram.com/savageparfum_/"
+              target="_blank"
+              rel="noopener noreferrer"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+              whileHover={{ y: -4 }}
+              className="group flex flex-col items-center gap-4 bg-background border border-border p-10 hover:border-accent/50 transition-all duration-300"
+            >
+              <div className="w-14 h-14 rounded-full bg-gradient-to-br from-[#833ab4] via-[#fd1d1d] to-[#fcb045] flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                <Instagram className="w-6 h-6 text-white" />
+              </div>
+              <div className="text-center">
+                <p className="text-xs uppercase tracking-widest text-muted-foreground mb-1">Instagram</p>
+                <p className="font-display text-2xl group-hover:text-accent transition-colors">@savageparfum_</p>
+              </div>
+            </motion.a>
+
+            {/* TikTok */}
+            <motion.a
+              href="https://www.tiktok.com/@savageparfum"
+              target="_blank"
+              rel="noopener noreferrer"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.1 }}
+              whileHover={{ y: -4 }}
+              className="group flex flex-col items-center gap-4 bg-background border border-border p-10 hover:border-accent/50 transition-all duration-300"
+            >
+              <div className="w-14 h-14 rounded-full bg-[#010101] flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                <SiTiktok className="w-6 h-6 text-white" />
+              </div>
+              <div className="text-center">
+                <p className="text-xs uppercase tracking-widest text-muted-foreground mb-1">TikTok</p>
+                <p className="font-display text-2xl group-hover:text-accent transition-colors">@savageparfum</p>
+              </div>
+            </motion.a>
           </div>
         </div>
       </section>

@@ -1,23 +1,13 @@
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Minus, Plus } from 'lucide-react';
+import { X, Minus, Plus, Instagram } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
 import { formatPrice } from '@/lib/utils';
-import { Link } from 'wouter';
 
 export function CartSidebar() {
   const { isCartOpen, setIsCartOpen, items, updateQuantity, removeFromCart, cartTotal } = useCart();
 
-  const handleWhatsAppCheckout = () => {
-    if (items.length === 0) return;
-    
-    const text = items.map(item => 
-      `${item.quantity}x ${item.product.name} (${item.size}ml) - ${formatPrice(item.product.price * item.quantity)}`
-    ).join('%0A');
-    
-    const totalText = `%0A%0A*Total: ${formatPrice(cartTotal)}*`;
-    const message = `Hola! Quiero realizar la siguiente compra:%0A%0A${text}${totalText}`;
-    
-    window.open(`https://wa.me/1234567890?text=${message}`, '_blank');
+  const handleInstagramContact = () => {
+    window.open('https://www.instagram.com/savageparfum_/', '_blank');
   };
 
   return (
@@ -49,7 +39,7 @@ export function CartSidebar() {
               {items.length === 0 ? (
                 <div className="flex flex-col items-center justify-center h-full text-muted-foreground gap-4">
                   <p className="font-display text-xl">Tu carrito está vacío</p>
-                  <button 
+                  <button
                     onClick={() => setIsCartOpen(false)}
                     className="text-sm uppercase tracking-widest underline underline-offset-4 hover:text-accent"
                   >
@@ -59,12 +49,22 @@ export function CartSidebar() {
               ) : (
                 items.map((item) => (
                   <div key={`${item.product.id}-${item.size}`} className="flex gap-4">
-                    <div className={`w-20 h-24 shrink-0 bg-gradient-to-br ${item.product.gradientClass} relative overflow-hidden`} />
+                    <div className="w-20 h-24 shrink-0 relative overflow-hidden bg-secondary">
+                      {item.product.images && item.product.images.length > 0 ? (
+                        <img
+                          src={item.product.images[0]}
+                          alt={item.product.name}
+                          className="w-full h-full object-cover"
+                        />
+                      ) : (
+                        <div className={`w-full h-full bg-gradient-to-br ${item.product.gradientClass}`} />
+                      )}
+                    </div>
                     <div className="flex flex-col flex-1 justify-between">
                       <div>
                         <div className="flex justify-between">
                           <h3 className="font-display text-lg leading-tight">{item.product.name}</h3>
-                          <button 
+                          <button
                             onClick={() => removeFromCart(item.product.id, item.size)}
                             className="text-muted-foreground hover:text-destructive"
                           >
@@ -76,14 +76,14 @@ export function CartSidebar() {
                       </div>
                       <div className="flex items-center justify-between mt-4">
                         <div className="flex items-center border border-border">
-                          <button 
+                          <button
                             onClick={() => updateQuantity(item.product.id, item.size, item.quantity - 1)}
                             className="p-1 px-2 hover:bg-secondary transition-colors"
                           >
                             <Minus className="w-3 h-3" />
                           </button>
                           <span className="text-sm w-8 text-center">{item.quantity}</span>
-                          <button 
+                          <button
                             onClick={() => updateQuantity(item.product.id, item.size, item.quantity + 1)}
                             className="p-1 px-2 hover:bg-secondary transition-colors"
                           >
@@ -104,17 +104,16 @@ export function CartSidebar() {
                   <span className="font-display tracking-wide">Subtotal</span>
                   <span className="font-medium">{formatPrice(cartTotal)}</span>
                 </div>
-                <div className="flex flex-col gap-3">
-                  <button className="w-full bg-foreground text-background py-4 uppercase tracking-widest text-sm hover:bg-accent hover:text-white transition-colors">
-                    Finalizar Compra
-                  </button>
-                  <button 
-                    onClick={handleWhatsAppCheckout}
-                    className="w-full border border-foreground bg-transparent text-foreground py-4 uppercase tracking-widest text-sm hover:bg-[#25D366] hover:border-[#25D366] hover:text-white transition-colors"
-                  >
-                    Comprar por WhatsApp
-                  </button>
-                </div>
+                <button
+                  onClick={handleInstagramContact}
+                  className="w-full flex items-center justify-center gap-3 bg-gradient-to-r from-[#833ab4] via-[#fd1d1d] to-[#fcb045] text-white py-5 uppercase tracking-widest text-sm font-medium hover:opacity-90 transition-opacity"
+                >
+                  <Instagram className="w-5 h-5" />
+                  Contactar por Instagram
+                </button>
+                <p className="text-xs text-muted-foreground text-center mt-3">
+                  Te atendemos al instante por DM
+                </p>
               </div>
             )}
           </motion.div>
