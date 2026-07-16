@@ -49,35 +49,21 @@ export default function Home() {
         <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxMDAlJyBoZWlnaHQ9JzEwMCUnPjxmaWx0ZXIgaWQ9J24nPmZlVHVyYnVsZW5jZSB0eXBlPSdmcmFjdGFsTm9pc2UnIGJhc2VGcmVxdWVuY3k9JzAuNzUnIG51bU9jdGF2ZXM9JzMnIHN0aXRjaFRpbGVzPSdzdGl0Y2gnLz48L2ZpbHRlcj48cmVjdCB3aWR0aD0nMTAwJScgaGVpZ2h0PScxMDAlJyBmaWx0ZXI9J3VybCgjbiknIG9wYWNpdHk9JzAuMDUnLz48L3N2Zz4=')] mix-blend-overlay z-0" />
 
         <div className="container relative z-10 text-center px-6 flex flex-col items-center">
-          {/* Brand Logo */}
+          {/* Brand Logo — hero principal */}
           <motion.div
-            initial={{ opacity: 0, y: -10 }}
+            initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1.2, ease: "easeOut" }}
+            transition={{ duration: 1.3, ease: "easeOut" }}
             className="mb-10 flex justify-center"
           >
             <img
-              src="https://res.cloudinary.com/z0klcira/image/upload/v1784243943/imagen_2026-07-16_201900385_m1xruh.png"
+              src="https://res.cloudinary.com/z0klcira/image/upload/v1784245531/1784245431607_kobcyt.png"
               alt="Savage Parfum"
-              className="h-28 md:h-36 w-auto object-contain drop-shadow-2xl"
+              className="h-44 md:h-56 lg:h-64 w-auto object-contain drop-shadow-2xl"
+              fetchPriority="high"
+              loading="eager"
             />
           </motion.div>
-
-          <motion.h1
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1.2, ease: "easeOut", delay: 0.2 }}
-            className="font-display text-white text-[clamp(3rem,8vw,8rem)] leading-none tracking-tight mb-6"
-          >
-            SAVAGE PARFUM
-          </motion.h1>
-
-          <motion.div
-            initial={{ opacity: 0, width: 0 }}
-            animate={{ opacity: 1, width: "100px" }}
-            transition={{ delay: 0.9, duration: 1 }}
-            className="h-px bg-accent mb-8"
-          />
 
           <motion.p
             initial={{ opacity: 0, y: 20 }}

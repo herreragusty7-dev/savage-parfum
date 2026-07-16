@@ -26,27 +26,28 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const [isCartOpen, setIsCartOpen] = useState(false);
 
   const addToCart = (product: Product, size: number, quantity = 1) => {
-    setItems((currentItems) => {
-      const existingItem = currentItems.find(
+    // Guard: never add out-of-stock products
+    if (!product.inStock) return;
+
+    setItems((current) => {
+      const existing = current.find(
         (item) => item.product.id === product.id && item.size === size
       );
-
-      if (existingItem) {
-        return currentItems.map((item) =>
+      if (existing) {
+        return current.map((item) =>
           item.product.id === product.id && item.size === size
             ? { ...item, quantity: item.quantity + quantity }
             : item
         );
       }
-
-      return [...currentItems, { product, size, quantity }];
+      return [...current, { product, size, quantity }];
     });
     setIsCartOpen(true);
   };
 
   const removeFromCart = (productId: string, size: number) => {
-    setItems((currentItems) =>
-      currentItems.filter(
+    setItems((current) =>
+      current.filter(
         (item) => !(item.product.id === productId && item.size === size)
       )
     );
@@ -54,8 +55,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   const updateQuantity = (productId: string, size: number, quantity: number) => {
     if (quantity < 1) return;
-    setItems((currentItems) =>
-      currentItems.map((item) =>
+    setItems((current) =>
+      current.map((item) =>
         item.product.id === productId && item.size === size
           ? { ...item, quantity }
           : item
@@ -63,9 +64,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     );
   };
 
-  const clearCart = () => {
-    setItems([]);
-  };
+  const clearCart = () => setItems([]);
 
   const cartCount = items.reduce((total, item) => total + item.quantity, 0);
   const cartTotal = items.reduce(
@@ -94,8 +93,6 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
 export function useCart() {
   const context = useContext(CartContext);
-  if (context === undefined) {
-    throw new Error("useCart must be used within a CartProvider");
-  }
+  if (!context) throw new Error("useCart must be used within a CartProvider");
   return context;
 }

@@ -6,7 +6,7 @@ import { ProductCard } from '@/components/ProductCard';
 import { formatPrice } from '@/lib/utils';
 import { useCart } from '@/context/CartContext';
 import { useWishlist } from '@/context/WishlistContext';
-import { Heart, Ruler, Clock, Droplets, Info } from 'lucide-react';
+import { Heart, Ruler, Clock } from 'lucide-react';
 import useEmblaCarousel from 'embla-carousel-react';
 
 export default function ProductDetail() {
@@ -141,20 +141,39 @@ export default function ProductDetail() {
 
             {/* Actions */}
             <div className="flex flex-col gap-4 mb-16">
-              <div className="flex gap-4">
-                <button 
-                  onClick={() => addToCart(product, selectedSize)}
-                  className="flex-1 bg-foreground text-background py-5 uppercase tracking-widest text-sm hover:bg-accent transition-colors"
-                >
-                  Agregar al Carrito
-                </button>
-                <button 
-                  onClick={() => toggleWishlist(product)}
-                  className="w-16 flex items-center justify-center border border-border hover:border-accent hover:text-accent transition-colors"
-                >
-                  <Heart className={`w-5 h-5 ${isWishlisted ? 'fill-accent text-accent' : ''}`} />
-                </button>
-              </div>
+              {product.inStock ? (
+                <div className="flex gap-4">
+                  <button
+                    onClick={() => addToCart(product, selectedSize)}
+                    className="flex-1 bg-foreground text-background py-5 uppercase tracking-widest text-sm hover:bg-accent transition-colors"
+                    aria-label={`Agregar ${product.name} al carrito`}
+                  >
+                    Agregar al Carrito
+                  </button>
+                  <button
+                    onClick={() => toggleWishlist(product)}
+                    className="w-16 flex items-center justify-center border border-border hover:border-accent hover:text-accent transition-colors"
+                    aria-label={isWishlisted ? 'Quitar de favoritos' : 'Agregar a favoritos'}
+                  >
+                    <Heart className={`w-5 h-5 ${isWishlisted ? 'fill-accent text-accent' : ''}`} />
+                  </button>
+                </div>
+              ) : (
+                <div className="flex flex-col gap-3">
+                  <div className="w-full bg-secondary border border-border py-5 text-center uppercase tracking-widest text-sm text-muted-foreground cursor-not-allowed">
+                    Sin Stock — Temporalmente Agotado
+                  </div>
+                  <a
+                    href="https://www.instagram.com/savageparfum_/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full flex items-center justify-center gap-2 border border-foreground/40 py-4 uppercase tracking-widest text-sm text-muted-foreground hover:border-accent hover:text-accent transition-colors"
+                    aria-label="Consultar disponibilidad por Instagram"
+                  >
+                    Consultar disponibilidad por Instagram
+                  </a>
+                </div>
+              )}
             </div>
 
             {/* Olfactive Pyramid */}
