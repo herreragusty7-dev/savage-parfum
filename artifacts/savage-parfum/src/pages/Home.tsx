@@ -57,7 +57,7 @@ export default function Home() {
             className="mb-10 flex justify-center"
           >
             <img
-              src="https://res.cloudinary.com/z0klcira/image/upload/v1784245531/1784245431607_kobcyt.png"
+              src="https://res.cloudinary.com/z0klcira/image/upload/v1784247674/imagen_2026-07-16_212110733_xq750g.png"
               alt="Savage Parfum"
               className="h-44 md:h-56 lg:h-64 w-auto object-contain drop-shadow-2xl"
               fetchPriority="high"

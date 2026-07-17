@@ -77,17 +77,13 @@ export function Header({ onOpenSearch }: { onOpenSearch: () => void }) {
             ))}
           </nav>
 
-          {/* Center logo */}
-          <Link href="/" className="shrink-0 flex items-center justify-center" aria-label="Savage Parfum — Inicio">
-            <img
-              src={LOGO_URL}
-              alt="Savage Parfum"
-              className={`h-10 w-auto object-contain transition-all duration-500 ${
-                transparent ? '' : 'filter invert'
-              }`}
-              loading="eager"
-              fetchPriority="high"
-            />
+          {/* Center wordmark */}
+          <Link
+            href="/"
+            className="shrink-0 font-display text-lg tracking-widest uppercase transition-colors hover:text-accent"
+            aria-label="Savage Parfum — Inicio"
+          >
+            Savage Parfum
           </Link>
 
           {/* Right icons */}
